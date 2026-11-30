@@ -124,7 +124,21 @@ public class login extends javax.swing.JFrame {
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
     btnMasuk.doClick();
     }//GEN-LAST:event_txtPasswordActionPerformed
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {
 
+    javax.swing.JFrame frame =
+            new javax.swing.JFrame("Transaksi");
+
+    frame.setContentPane(new transaksi());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setDefaultCloseOperation(
+            javax.swing.JFrame.EXIT_ON_CLOSE);
+    frame.setVisible(true);
+
+    this.dispose();
+}
+    
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
         String username = txtUsername.getText().trim();
         String password = new String(txtPassword.getPassword());
@@ -144,24 +158,30 @@ public class login extends javax.swing.JFrame {
             }
         }
 
-        if (petugasMasuk != null) {
-            dispose();
-            javax.swing.JOptionPane.showMessageDialog(null,
-                    "Login berhasil. Selamat datang, " + petugasMasuk.getNama());
-            new beranda().setVisible(true);
-            this.dispose();
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Username atau password salah",
-                    "Login gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
-            txtPassword.setText("");
-            txtPassword.requestFocus();
-        }
+     if (petugasMasuk != null) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Login berhasil. Selamat datang, "
+            + petugasMasuk.getNama()
+    );
+
+    javax.swing.JFrame frame =
+            new javax.swing.JFrame("Transaksi");
+
+    frame.setContentPane(new transaksi());
+    frame.setSize(1200, 700);
+    frame.setLocationRelativeTo(null);
+    frame.setDefaultCloseOperation(
+            javax.swing.JFrame.EXIT_ON_CLOSE
+    );
+
+    frame.setVisible(true);
+
+    this.dispose();
+}
     }//GEN-LAST:event_btnMasukActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">

@@ -9,16 +9,87 @@ import javax.swing.table.DefaultTableModel;
 public class layanan extends javax.swing.JPanel {
 
     private DefaultTableModel model;
-    
+   
     public layanan() {
         initComponents();
         setupTable();
-        loadData();
-        btnTambah.setForeground(java.awt.Color.WHITE);
-        btnTambah.addActionListener(this::btnTambahActionPerformed);
-        btnUbah.setPreferredSize(new java.awt.Dimension(75, 30));
-        btnUbah.setMinimumSize(new java.awt.Dimension(75, 30));
+      
+    btnTambah.addActionListener(
+            this::btnTambahActionPerformed);
+
+    btnTransaksi.addActionListener(
+            this::btnTabTransaksiActionPerformed);
+
+    btnCustomer.addActionListener(
+            this::btnTabCustomerActionPerformed);
+
+    btnRiwayat.addActionListener(
+            this::btnTabRiwayatActionPerformed);
+
+    btnUbah.setPreferredSize(
+            new java.awt.Dimension(75, 30));
+
+    btnUbah.setMinimumSize(
+            new java.awt.Dimension(75, 30));
+
+    setupTable();
+    loadData();
+}
+    
+    private void btnTabTransaksiActionPerformed(
+        java.awt.event.ActionEvent evt) {
+
+    JFrame frame = new JFrame("Transaksi");
+
+    frame.setContentPane(new transaksi());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
     }
+}
+    
+    private void btnTabCustomerActionPerformed(
+        java.awt.event.ActionEvent evt) {
+
+    JFrame frame = new JFrame("Customer");
+
+    frame.setContentPane(new customer());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
+    }
+}
+    
+    private void btnTabRiwayatActionPerformed(
+        java.awt.event.ActionEvent evt) {
+
+    JFrame frame = new JFrame("Riwayat");
+
+    frame.setContentPane(new riwayat());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
+    }
+}
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -34,10 +105,6 @@ public class layanan extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jButton1 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         jSeparator10 = new javax.swing.JSeparator();
         btnUbah = new javax.swing.JButton();
@@ -45,30 +112,21 @@ public class layanan extends javax.swing.JPanel {
         jSeparator11 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblLayanan = new javax.swing.JTable();
+        btnTransaksi = new javax.swing.JButton();
+        btnCustomer = new javax.swing.JButton();
+        btnRiwayat = new javax.swing.JButton();
+        btnLayanan = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Sistem Car Wash");
 
         jSeparator1.setBackground(new java.awt.Color(204, 204, 204));
         jSeparator1.setForeground(new java.awt.Color(204, 204, 204));
 
-        jButton1.setBackground(new java.awt.Color(255, 255, 255));
-        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Keluar");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-
-        jLabel2.setText("Transaksi");
-
-        jLabel3.setText("Customer");
-
-        jLabel4.setText("Riwayat");
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel5.setText("Layanan");
 
         jSeparator2.setBackground(new java.awt.Color(204, 204, 204));
         jSeparator2.setForeground(new java.awt.Color(204, 204, 204));
@@ -76,8 +134,6 @@ public class layanan extends javax.swing.JPanel {
         jSeparator10.setBackground(new java.awt.Color(0, 0, 0));
         jSeparator10.setForeground(new java.awt.Color(0, 0, 0));
 
-        btnUbah.setBackground(new java.awt.Color(255, 255, 255));
-        btnUbah.setForeground(new java.awt.Color(0, 0, 0));
         btnUbah.setText("Ubah");
         btnUbah.addActionListener(this::btnUbahActionPerformed);
 
@@ -103,6 +159,31 @@ public class layanan extends javax.swing.JPanel {
         ));
         jScrollPane1.setViewportView(tblLayanan);
 
+        btnTransaksi.setBackground(new java.awt.Color(255, 255, 255));
+        btnTransaksi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnTransaksi.setForeground(new java.awt.Color(153, 153, 153));
+        btnTransaksi.setText("Transaksi");
+        btnTransaksi.setBorder(null);
+
+        btnCustomer.setBackground(new java.awt.Color(255, 255, 255));
+        btnCustomer.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnCustomer.setForeground(new java.awt.Color(153, 153, 153));
+        btnCustomer.setText("Customer");
+        btnCustomer.setBorder(null);
+
+        btnRiwayat.setBackground(new java.awt.Color(255, 255, 255));
+        btnRiwayat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnRiwayat.setForeground(new java.awt.Color(153, 153, 153));
+        btnRiwayat.setText("Riwayat");
+        btnRiwayat.setBorder(null);
+        btnRiwayat.addActionListener(this::btnRiwayatActionPerformed);
+
+        btnLayanan.setBackground(new java.awt.Color(255, 255, 255));
+        btnLayanan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnLayanan.setForeground(new java.awt.Color(51, 51, 51));
+        btnLayanan.setText("Layanan");
+        btnLayanan.setBorder(null);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -125,24 +206,21 @@ public class layanan extends javax.swing.JPanel {
                                 .addComponent(btnTambah)
                                 .addGap(17, 17, 17))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(11, 11, 11)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                                .addGap(15, 15, 15)
-                                .addComponent(jLabel2)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel3)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel4)
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jSeparator10, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel5)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(jSeparator11, javax.swing.GroupLayout.PREFERRED_SIZE, 760, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 18, Short.MAX_VALUE)))
+                            .addComponent(jSeparator10, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnTransaksi)
+                                .addGap(29, 29, 29)
+                                .addComponent(btnCustomer)
+                                .addGap(39, 39, 39)
+                                .addComponent(btnRiwayat)
+                                .addGap(38, 38, 38)
+                                .addComponent(btnLayanan)))
+                        .addGap(0, 459, Short.MAX_VALUE)))
                 .addContainerGap())
             .addComponent(jScrollPane1)
+            .addComponent(jSeparator11)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -154,12 +232,11 @@ public class layanan extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel3)
-                        .addComponent(jLabel4)
-                        .addComponent(jLabel5))
-                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTransaksi)
+                    .addComponent(btnCustomer)
+                    .addComponent(btnRiwayat)
+                    .addComponent(btnLayanan))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator10, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -170,9 +247,9 @@ public class layanan extends javax.swing.JPanel {
                     .addComponent(btnTambah))
                 .addGap(8, 8, 8)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(42, 42, 42)
                 .addComponent(jSeparator11, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(218, Short.MAX_VALUE))
+                .addContainerGap(178, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -221,8 +298,12 @@ public class layanan extends javax.swing.JPanel {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         java.awt.Window w = SwingUtilities.getWindowAncestor(this);
         if (w != null) w.dispose();
-        new beranda().setVisible(true);
+        new transaksi().setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRiwayatActionPerformed
     
     private void setupTable() {
         model = new DefaultTableModel(new Object[]{"NAMA PAKET", "HARGA"}, 0) {
@@ -306,14 +387,14 @@ public class layanan extends javax.swing.JPanel {
         });
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCustomer;
+    private javax.swing.JButton btnLayanan;
+    private javax.swing.JButton btnRiwayat;
     private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnTransaksi;
     private javax.swing.JButton btnUbah;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;

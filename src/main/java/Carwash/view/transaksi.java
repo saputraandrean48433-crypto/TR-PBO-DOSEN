@@ -1,12 +1,120 @@
 package Carwash.view;
-
+import Carwash.model.Customer;
+import Carwash.model.Layanan;
+import Carwash.service.Data_store;
+import Carwash.model.Transaksi;
+import javax.swing.JOptionPane;
+import Carwash.model.Customer;
 public class transaksi extends javax.swing.JPanel {
 
   
     public transaksi() {
-        initComponents();
-    }
+    initComponents();
+    
+    btnCustomer.addActionListener(
+        this::btnCustomerActionPerformed
+    );
 
+    btnRiwayat.addActionListener(
+        this::btnRiwayatActionPerformed
+    );
+
+    jButton1.addActionListener(
+        this::btnLayananActionPerformed
+    );
+    
+    loadCustomer();
+    loadLayanan();
+    
+    cmbPaketLayanan.addActionListener(e -> tampilRingkasan());
+    
+    txtTanggal.setText(
+    java.time.LocalDate.now()
+    .format(
+     java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+    )
+  );
+}
+
+   private void tampilRingkasan() {
+   int index = cmbPaketLayanan.getSelectedIndex();
+    if(index >= 0){
+
+        Layanan l = Data_store.layanans.get(index);
+
+        lblNamaPaket.setText(l.getNama());
+
+        lblNominalHarga.setText(
+                "Rp " + (long) l.getHarga()
+        );
+
+        lblNominalTotal.setText(
+                "Rp " + (long) l.getHarga()
+        );
+    }
+}
+    private void loadCustomer() {
+    cmbCustomer.removeAllItems();
+    for(Customer c : Data_store.customers){
+        cmbCustomer.addItem(c.getNama());
+    }
+}
+    private void btnCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+
+    javax.swing.JFrame frame = new javax.swing.JFrame("Customer");
+
+    frame.setContentPane(new customer());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            javax.swing.SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
+    }
+}
+    
+    private void btnLayananActionPerformed(java.awt.event.ActionEvent evt) {
+
+    javax.swing.JFrame frame = new javax.swing.JFrame("Layanan");
+
+    frame.setContentPane(new layanan());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            javax.swing.SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
+    }
+}
+    private void btnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {
+
+    javax.swing.JFrame frame = new javax.swing.JFrame("Riwayat");
+
+    frame.setContentPane(new riwayat());
+    frame.setSize(1200,700);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    java.awt.Window w =
+            javax.swing.SwingUtilities.getWindowAncestor(this);
+
+    if (w != null) {
+        w.dispose();
+    }
+    }
+    
+    private void loadLayanan() {
+    cmbPaketLayanan.removeAllItems();
+    for(Layanan l : Data_store.layanans){
+        cmbPaketLayanan.addItem(l.getNama());
+    }
+}
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -22,10 +130,6 @@ public class transaksi extends javax.swing.JPanel {
         labelSistemCarWash = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         javax.swing.JButton btnKeluar = new javax.swing.JButton();
-        labelTransaksi = new javax.swing.JLabel();
-        labelCustomer = new javax.swing.JLabel();
-        labelRiwayat = new javax.swing.JLabel();
-        labelLayanan = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
         jSeparator8 = new javax.swing.JSeparator();
         lblCustomer = new javax.swing.JLabel();
@@ -64,6 +168,10 @@ public class transaksi extends javax.swing.JPanel {
         lblAturanPromo = new javax.swing.JLabel();
         lblKeteranganPromo = new javax.swing.JLabel();
         lblPetugas = new javax.swing.JLabel();
+        btnTransaksi = new javax.swing.JButton();
+        btnCustomer = new javax.swing.JButton();
+        btnRiwayat = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         jLabel12.setText("Total");
 
@@ -77,22 +185,6 @@ public class transaksi extends javax.swing.JPanel {
         jSeparator1.setForeground(new java.awt.Color(204, 204, 204));
 
         btnKeluar.setText("Keluar");
-
-        labelTransaksi.setBackground(new java.awt.Color(0, 0, 0));
-        labelTransaksi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        labelTransaksi.setText("Transaksi ");
-
-        labelCustomer.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        labelCustomer.setForeground(new java.awt.Color(153, 153, 153));
-        labelCustomer.setText("Customer");
-
-        labelRiwayat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        labelRiwayat.setForeground(new java.awt.Color(153, 153, 153));
-        labelRiwayat.setText("Riwayat");
-
-        labelLayanan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        labelLayanan.setForeground(new java.awt.Color(153, 153, 153));
-        labelLayanan.setText("Layanan");
 
         jSeparator3.setForeground(new java.awt.Color(0, 0, 0));
 
@@ -378,11 +470,9 @@ public class transaksi extends javax.swing.JPanel {
         panelAturanPromo.setForeground(new java.awt.Color(255, 255, 255));
 
         lblAturanPromo.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
-        lblAturanPromo.setForeground(new java.awt.Color(204, 204, 204));
         lblAturanPromo.setText("ATURAN PROMO");
 
         lblKeteranganPromo.setBackground(new java.awt.Color(255, 255, 255));
-        lblKeteranganPromo.setForeground(new java.awt.Color(204, 204, 204));
         lblKeteranganPromo.setText("10x cuci, 1x gratis, kecuali hari minggu dan tanggal merah");
 
         javax.swing.GroupLayout panelAturanPromoLayout = new javax.swing.GroupLayout(panelAturanPromo);
@@ -394,7 +484,7 @@ public class transaksi extends javax.swing.JPanel {
                 .addGroup(panelAturanPromoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblAturanPromo)
                     .addComponent(lblKeteranganPromo))
-                .addContainerGap(58, Short.MAX_VALUE))
+                .addContainerGap(64, Short.MAX_VALUE))
         );
         panelAturanPromoLayout.setVerticalGroup(
             panelAturanPromoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -408,6 +498,30 @@ public class transaksi extends javax.swing.JPanel {
 
         lblPetugas.setForeground(new java.awt.Color(153, 153, 153));
         lblPetugas.setText("Petugas: Petugas01");
+
+        btnTransaksi.setBackground(new java.awt.Color(255, 255, 255));
+        btnTransaksi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnTransaksi.setForeground(new java.awt.Color(0, 0, 0));
+        btnTransaksi.setText("Transaksi");
+        btnTransaksi.setBorder(null);
+
+        btnCustomer.setBackground(new java.awt.Color(255, 255, 255));
+        btnCustomer.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnCustomer.setForeground(new java.awt.Color(153, 153, 153));
+        btnCustomer.setText("Customer");
+        btnCustomer.setBorder(null);
+
+        btnRiwayat.setBackground(new java.awt.Color(255, 255, 255));
+        btnRiwayat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnRiwayat.setForeground(new java.awt.Color(153, 153, 153));
+        btnRiwayat.setText("Riwayat");
+        btnRiwayat.setBorder(null);
+
+        jButton1.setBackground(new java.awt.Color(255, 255, 255));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(153, 153, 153));
+        jButton1.setText("Layanan");
+        jButton1.setBorder(null);
 
         javax.swing.GroupLayout panelSistemCarWashLayout = new javax.swing.GroupLayout(panelSistemCarWash);
         panelSistemCarWash.setLayout(panelSistemCarWashLayout);
@@ -425,16 +539,16 @@ public class transaksi extends javax.swing.JPanel {
                 .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelSistemCarWashLayout.createSequentialGroup()
                         .addGap(24, 24, 24)
-                        .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jSeparator3)
-                            .addComponent(labelTransaksi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnTransaksi))
+                        .addGap(45, 45, 45)
+                        .addComponent(btnCustomer)
+                        .addGap(50, 50, 50)
+                        .addComponent(btnRiwayat)
                         .addGap(47, 47, 47)
-                        .addComponent(labelCustomer)
-                        .addGap(49, 49, 49)
-                        .addComponent(labelRiwayat)
-                        .addGap(59, 59, 59)
-                        .addComponent(labelLayanan)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addComponent(jButton1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(panelSistemCarWashLayout.createSequentialGroup()
                         .addGap(14, 14, 14)
                         .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -471,14 +585,14 @@ public class transaksi extends javax.swing.JPanel {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelSistemCarWashLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(labelSistemCarWash)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
                 .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelTransaksi)
-                    .addComponent(labelCustomer)
-                    .addComponent(labelRiwayat)
-                    .addComponent(labelLayanan))
+                    .addComponent(btnTransaksi)
+                    .addComponent(btnCustomer)
+                    .addComponent(btnRiwayat)
+                    .addComponent(jButton1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -498,12 +612,12 @@ public class transaksi extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(panelJumlahCuci, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addComponent(panelJumlahCuci, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(panelSistemCarWashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnSimpanTransaksi)
                             .addComponent(btnBatal))
-                        .addContainerGap(20, Short.MAX_VALUE))
+                        .addContainerGap(25, Short.MAX_VALUE))
                     .addGroup(panelSistemCarWashLayout.createSequentialGroup()
                         .addComponent(panelRingkasan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -524,17 +638,76 @@ public class transaksi extends javax.swing.JPanel {
             .addComponent(panelSistemCarWash, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
-
+  
     private void btnSimpanTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanTransaksiActionPerformed
-        // TODO add your handling code here:
+    String customer = cmbCustomer.getSelectedItem().toString();
+    String layanan = cmbPaketLayanan.getSelectedItem().toString();
+    String tanggal = txtTanggal.getText();
+
+    int index = cmbPaketLayanan.getSelectedIndex();
+
+    double total =
+        Data_store.layanans.get(index).getHarga();
+
+    Transaksi t = new Transaksi(
+        customer,
+        layanan,
+        tanggal,
+        total
+    );
+
+    Data_store.transaksis.add(t);
+    
+    int customerIndex =
+        cmbCustomer.getSelectedIndex();
+
+    Customer c =
+        Data_store.customers.get(customerIndex);
+
+    int jumlahCuci =
+        Integer.parseInt(c.getCuci());
+
+    jumlahCuci++;
+    if (jumlahCuci % 10 == 0) {
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Selamat! Customer mendapatkan GRATIS 1x CUCI"
+    );
+}
+
+    c.setCuci(
+        String.valueOf(jumlahCuci)
+    );
+
+    JOptionPane.showMessageDialog(
+    this,
+    "Transaksi berhasil disimpan!"
+);
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Transaksi berhasil disimpan!"
+    );
+
     }//GEN-LAST:event_btnSimpanTransaksiActionPerformed
 
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {
 
+    cmbCustomer.setSelectedIndex(0);
+    cmbPaketLayanan.setSelectedIndex(0);
+
+    tampilRingkasan();
+}
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnCustomer;
+    private javax.swing.JButton btnRiwayat;
     private javax.swing.JButton btnSimpanTransaksi;
+    private javax.swing.JButton btnTransaksi;
     private javax.swing.JComboBox<String> cmbCustomer;
     private javax.swing.JComboBox<String> cmbPaketLayanan;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
@@ -552,11 +725,7 @@ public class transaksi extends javax.swing.JPanel {
     private javax.swing.JSeparator jSeparator7;
     private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
-    private javax.swing.JLabel labelCustomer;
-    private javax.swing.JLabel labelLayanan;
-    private javax.swing.JLabel labelRiwayat;
     private javax.swing.JLabel labelSistemCarWash;
-    private javax.swing.JLabel labelTransaksi;
     private javax.swing.JLabel lblAturanPromo;
     private javax.swing.JLabel lblCustomer;
     private javax.swing.JLabel lblHarga;
