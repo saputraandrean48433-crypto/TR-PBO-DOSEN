@@ -337,7 +337,7 @@ public class layanan extends javax.swing.JPanel {
     }
 
     private String formatRupiah(double angka) {
-        return "Rp " + String.format(Locale.US, "%,.0f", angka).replace(',', '.');
+        return "Rp " + String.format(Locale.of("id", "ID"), "%,.0f", angka);
     }
 
     private boolean tampilForm(String judul, JTextField txtNama, JTextField txtHarga) {
