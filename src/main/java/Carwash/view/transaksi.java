@@ -5,6 +5,8 @@ import Carwash.service.Data_store;
 import Carwash.model.Transaksi;
 import javax.swing.JOptionPane;
 import Carwash.model.Customer;
+import Carwash.service.CsvService;
+import java.util.List;
 public class transaksi extends javax.swing.JPanel {
 
   
@@ -53,12 +55,33 @@ public class transaksi extends javax.swing.JPanel {
         );
     }
 }
-    private void loadCustomer() {
+    
+private void loadCustomer() {
     cmbCustomer.removeAllItems();
-    for(Customer c : Data_store.customers){
-        cmbCustomer.addItem(c.getNama());
+
+    List<String[]> data =
+            CsvService.read("pelanggan.csv");
+
+    for (String[] row : data) {
+
+        // Lewati header CSV
+        if (row.length < 2 ||
+                row[0].equalsIgnoreCase("id_pelanggan")) {
+            continue;
+        }
+
+        String namaCustomer = row[1].trim();
+
+        if (!namaCustomer.isEmpty()) {
+            cmbCustomer.addItem(namaCustomer);
+        }
+    }
+
+    if (cmbCustomer.getItemCount() == 0) {
+        cmbCustomer.addItem("Belum ada customer");
     }
 }
+
     private void btnCustomerActionPerformed(java.awt.event.ActionEvent evt) {
 
     javax.swing.JFrame frame = new javax.swing.JFrame("Customer");

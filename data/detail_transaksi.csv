@@ -1,0 +1,3 @@
+﻿id_detail,id_transaksi,id_layanan,jumlah,harga_satuan,subtotal
+D001,TRX001,L004,1,65000,65000
+D002,TRX002,L001,1,15000,15000

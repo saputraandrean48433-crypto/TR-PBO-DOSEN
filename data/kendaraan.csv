@@ -1,0 +1,4 @@
+﻿id_kendaraan,id_pelanggan,plat_nomor,jenis_kendaraan,merk_model,warna
+K001,P001,AB 1234 CD,Mobil,Toyota Avanza,Hitam
+K002,P002,AB 5678 EF,Motor,Honda Vario,Merah
+K003,P003,AB 9012 GH,Mobil,Honda Brio,Putih

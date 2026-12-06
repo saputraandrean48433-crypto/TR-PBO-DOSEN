@@ -1,0 +1,5 @@
+﻿id_layanan,nama_layanan,jenis_kendaraan,deskripsi,harga,durasi_menit,status
+L001,Cuci Motor,Motor,Cuci bagian luar dan pengeringan,15000,20,Aktif
+L002,Cuci Motor Premium,Motor,Cuci detail dan semir ban,25000,35,Aktif
+L003,Cuci Mobil,Mobil,Cuci eksterior dan pengeringan,40000,40,Aktif
+L004,Cuci Mobil Premium,Mobil,"Cuci eksterior, interior, dan vacuum",65000,60,Aktif

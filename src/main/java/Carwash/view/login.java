@@ -1,25 +1,18 @@
 package Carwash.view;
 
-import Carwash.model.Petugas;
-import java.util.ArrayList;
+import Carwash.service.CsvService;
+import java.util.List;
 
 public class login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(login.class.getName());
 
-    private ArrayList<Petugas> daftarPetugas = new ArrayList<>();
+    
 
     public login() {
-        initComponents();
-        setLocationRelativeTo(null);
-        getRootPane().setDefaultButton(btnMasuk);
-
-        daftarPetugas.add(new Petugas("P001", "Andi", "petugas01", "12345"));
-        daftarPetugas.add(new Petugas("P002", "Andre", "petugas02", "12345"));
-        daftarPetugas.add(new Petugas("P003", "Nopal", "petugas03", "12345"));
-        daftarPetugas.add(new Petugas("P004", "Rizki", "petugas04", "12345"));
-        daftarPetugas.add(new Petugas("P005", "Putra", "petugas05", "12345"));
-        daftarPetugas.add(new Petugas("P006", "Farel", "petugas06", "12345"));
+    initComponents();
+    setLocationRelativeTo(null);
+    getRootPane().setDefaultButton(btnMasuk);
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -140,46 +133,88 @@ public class login extends javax.swing.JFrame {
 }
     
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
-        String username = txtUsername.getText().trim();
-        String password = new String(txtPassword.getPassword());
 
-        if (username.isEmpty() || password.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Username dan password harus diisi",
-                    "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return;
+    String username = txtUsername.getText().trim();
+    String password = new String(txtPassword.getPassword());
+
+    if (username.isEmpty() || password.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Username dan password harus diisi",
+                "Peringatan",
+                javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    // Membaca akun dari users.csv
+    List<String[]> users = CsvService.read("users.csv");
+
+    String namaUser = null;
+    String roleUser = null;
+
+    // Memeriksa username dan password
+    for (String[] user : users) {
+
+        // Melewati header CSV
+        if (user.length < 6 || user[0].equals("id_user")) {
+            continue;
         }
 
-        Petugas petugasMasuk = null;
-        for (Petugas p : daftarPetugas) {
-            if (p.login(username, password)) {
-                petugasMasuk = p;
-                break;
-            }
+        String usernameCSV = user[1].trim();
+        String passwordCSV = user[2].trim();
+        String namaCSV = user[3].trim();
+        String roleCSV = user[4].trim();
+        String statusCSV = user[5].trim();
+
+        if (username.equals(usernameCSV)
+                && password.equals(passwordCSV)
+                && statusCSV.equalsIgnoreCase("Aktif")) {
+
+            namaUser = namaCSV;
+            roleUser = roleCSV;
+            break;
         }
+    }
 
-     if (petugasMasuk != null) {
+    // Jika login berhasil
+    if (namaUser != null) {
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Login berhasil. Selamat datang, "
-            + petugasMasuk.getNama()
-    );
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Login berhasil. Selamat datang, " + namaUser
+                + "\nRole: " + roleUser
+        );
 
-    javax.swing.JFrame frame =
-            new javax.swing.JFrame("Transaksi");
+        javax.swing.JFrame frame =
+                new javax.swing.JFrame("Transaksi");
 
-    frame.setContentPane(new transaksi());
-    frame.setSize(1200, 700);
-    frame.setLocationRelativeTo(null);
-    frame.setDefaultCloseOperation(
-            javax.swing.JFrame.EXIT_ON_CLOSE
-    );
+        frame.setContentPane(new transaksi());
+        frame.setSize(1200, 700);
+        frame.setLocationRelativeTo(null);
 
-    frame.setVisible(true);
+        frame.setDefaultCloseOperation(
+                javax.swing.JFrame.EXIT_ON_CLOSE
+        );
 
-    this.dispose();
-}
+        frame.setVisible(true);
+
+        this.dispose();
+
+    } else {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Username atau password salah, atau akun tidak aktif!",
+                "Login Gagal",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+        );
+
+        txtPassword.setText("");
+        txtUsername.requestFocus();
+    }
+
+
     }//GEN-LAST:event_btnMasukActionPerformed
 
     public static void main(String args[]) {

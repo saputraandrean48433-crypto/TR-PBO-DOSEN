@@ -1,0 +1,3 @@
+﻿id_transaksi,tanggal_transaksi,id_pelanggan,id_kendaraan,id_user,total_harga,metode_pembayaran,status
+TRX001,2026-12-06 09:15:00,P001,K001,U002,65000,Tunai,Selesai
+TRX002,2026-12-06 10:00:00,P002,K002,U002,15000,QRIS,Selesai
