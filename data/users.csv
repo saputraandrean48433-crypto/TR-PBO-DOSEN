@@ -1,3 +1,7 @@
 ﻿id_user,username,password,nama_lengkap,role,status
-U001,admin,admin123,Administrator,Admin,Aktif
-U002,kasir,kasir123,Kasir Utama,Kasir,Aktif
+U001,petugas01,12345,Nopal,Petugas,Aktif
+U002,petugas02,12345,Andre,Petugas,Aktif
+U003,petugas03,12345,Bene,Petugas,Aktif
+U004,petugas04,12345,Adhi,Petugas,Aktif
+U005,petugas05,12345,Farel,Petugas,Aktif
+U006,petugas06,12345,Alden,Petugas,Aktif
